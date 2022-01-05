@@ -1,15 +1,37 @@
 # Usage and Customization #
 
-[![Apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
-[![]()]()
+[![apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
+[![select witness](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsquestion-24.png)](Apparatus#select_witness)
+[![annotate](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/annotate-24.png)](Annotations)
+[![language](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/lang-24.png)](Language)
+[![person](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/person-24.png)](Persons)
+[![place](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/pin-24.png)](Places)
+[![bibref](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/bibref-24.png)](Bibliography)
+
+<!--
+[![](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/-24.png)]() 
+-->
 
 ## Usage ##
 
-- [Critical apparatus](Apparatus)
-- [Selecting language](Language)
-- [Linking persons](Persons)
-- [Linking places](Places)
-- [Bibliographic references](Bibliography)
+- [![Apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
+  [Critical apparatus](Apparatus)
+
+- [![annotate](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/annotate-24.png)](Annotations)
+  [Interpretative annotations](Annotations)
+
+- [![language](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/lang-24.png)](Language)
+  [Selecting language](Language)
+
+- [![person](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/person-24.png)](Persons)
+  [Linking persons](Persons)
+
+- [![place](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/pin-24.png)](Places)
+  [Linking places](Places)
+  
+- [![bibref](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/bibref-24.png)](Bibliography)
+  [Bibliographic references](Bibliography)
+
 - [Keeping the header up to date](Update_Header)
 
 ## Customization ##
