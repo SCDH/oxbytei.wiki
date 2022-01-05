@@ -1,33 +1,25 @@
 # Usage and Customization #
 
+[![Apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
+[![]()]()
+
+## Usage ##
+
+- [Critical apparatus](Apparatus)
 - [Selecting language](Language)
 - [Linking persons](Persons)
 - [Linking places](Places)
-
-- [Customzing the configuration file](Configuration)
-
+- [Bibliographic references](Bibliography)
 - [Keeping the header up to date](Update_Header)
 
+## Customization ##
+
+- [Customzing the configuration file](Configuration)
+- [Plugins](Plugins)
 
 ## Example files ##
 
 Take a look at the folder
 [`frameworks/oxbytei/samples`](https://github.com/SCDH/oxbytei/tree/main/frameworks/oxbytei/samples)
-for sample resources.
+for sample resources. Download them and play on fatherandson.xml.
 
-## Further Notes ##
-
-Note: There's no evaluation of `@xml:base` in context of pointers
-defined by `<prefixDef>`. Read on this topic in
-[TEI-L](https://listserv.brown.edu/cgi-bin/wa?A2=ind1705&L=TEI-L&D=0&P=6482).
-Resulting
-[recommendation](https://listserv.brown.edu/cgi-bin/wa?A2=ind1705&L=TEI-L&D=0&P=46600).
-
-Note: Splitting of parts of fragment identifiers over the URI like
-practised
-[here](https://listserv.brown.edu/cgi-bin/wa?A2=ind1606&L=TEI-L&D=0&P=10714)
-is not supported by the current plugin.
-
-Note: Disregarding the currently edited file, oXbytei operates on the
-files as they were last saved to disk, not their current state in
-oXygen.

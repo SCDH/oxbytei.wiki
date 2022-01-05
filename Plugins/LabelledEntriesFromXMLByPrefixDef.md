@@ -14,11 +14,20 @@ global norm data repositories. These would require their own plugins.
   evaluates all currently configured XML catalogs. So redirection is
   possible.
 - does not yet evaluate `@xml:base` when there's a relative path given
-  in the `<prefixDef>`
+  in the `<prefixDef>`. Read on this topic in
+  [TEI-L](https://listserv.brown.edu/cgi-bin/wa?A2=ind1705&L=TEI-L&D=0&P=6482).
+  Resulting
+  [recommendation](https://listserv.brown.edu/cgi-bin/wa?A2=ind1705&L=TEI-L&D=0&P=46600).
 - should evaluate the regular expressions given in the arguments
   somehow
 - should take arguments for authenticating when accessing remote
   documents
+
+Note: Splitting of parts of fragment identifiers over the URI like
+practised
+[here](https://listserv.brown.edu/cgi-bin/wa?A2=ind1606&L=TEI-L&D=0&P=10714)
+is not supported by the current plugin. IMHO URIs should not contain
+whitespace.
 
 
 ## Arguments ##
