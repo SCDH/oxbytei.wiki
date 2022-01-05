@@ -1,0 +1,134 @@
+# `de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef` #
+
+The plugin
+`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef` is
+used to parse XML sources given in `<prefixDef>`.
+
+## Arguments ##
+
+### namespaces ###
+
+This argument binds the namespace prefixes in the other arguments'
+XPath expressions to namespace names. The form is
+`prefix:namespace-name[ prefix:namespace-name]*`, i.e. space-separated
+pairs of a colon-separated prefix and namespace name.
+
+Example:
+
+```{xml}
+<argument name="namespaces">t:http://www.tei-c.org/ns/1.0 xml:http://www.w3.org/XML/1998/namespace</argument>
+```
+
+### prefixDef ###
+
+This argument is an XPath. It is evaluated on the currently edited
+document and selects the relevant `<prefixDef>` node. From from this
+node, the URI prefix is taken from the `@ident` attribute and the. 
+
+Example:
+
+```{xml}
+<argument name="prefixDef">//t:teiHeader//t:prefixDef[matches(@ident, '(psn|prs|pers)')]</argument>
+```
+
+### prefixDefRef ###
+
+The XPath in the `prefixDefRef` argument is evaluated on the result
+set of returned by the XPath in `prefixDef`, i.e. on the `<prefixDef>`
+node. It's string result represents the relative or absolute URL of
+the source for the person list.
+
+Example:
+
+```{xml}
+<argument name="prefixDefRef">tokenize(@replacementPattern, '#')[1]</argument>
+```
+
+This splits the string in the `@replacementPattern` attribute's value
+on the character `#` and uses the first split. 
+
+Theoretically, you can also provide a constant string, to link a
+document, the URL of which does not appear the the currently edited
+document. E.g.
+
+```{xml}
+<argument name="prefixDefRef">'https://my.domain.org/normdata.xml'</argument>
+```
+
+### selection ###
+
+The arguments `selection`, `key`, and `label` are XPath expressions
+that are evaluated on the referenced document.
+
+`selection` is the XPath to the elements, that encode the
+person. Normally, this path would return a sequence of nodes, each
+representing person information. `key` and `label` are evaluated on
+each of the nodes of the sequence.
+
+Example:
+
+```{xml}
+<argument name="selection">//t:text/descendant::t:person[@xml:id]</argument>
+```
+This selects all `<person>` node arbitrary deeply nested in the main
+part (text) of the document, which is TEI.
+
+### key ##
+
+This argument selects the identifier of a node found by
+`selection`. The key is the really used thing in a `persName/@ref`
+etc., i.e. the thing that will be in the URI after the prefix.
+
+Example:
+
+```{xml}
+<argument name="key">@xml:id</argument>
+```
+
+This simply gets the xml ID of the `<person>` node.
+
+### label ###
+
+This XPath makes a readable label associated with the key.
+
+Example:
+
+```{xml}
+<argument name="label">normalize-space(concat(t:persName, ', *', t:birth))</argument>
+```
+
+This selects the persons name given in `person/persName`, then adds
+his or her date of birth, if present.
+
+
+## Example configuration ##
+
+```{xml}
+<plugins>
+        <plugin>
+            <class>de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef</class>
+            <type>de.wwu.scdh.teilsp.services.extensions.ILabelledEntriesProvider</type>
+            <configurations>
+                <configuration>
+                    <conditions>
+                        <condition domain="context">self::*:persName and //*:teiHeader//*:prefixDef[matches(@ident, '^(psn|prs|pers|person)')]</condition>
+                        <condition domain="priority">10</condition>
+                        <condition domain="nodeType">attributeValue</condition>
+                        <condition domain="nodeName">ref</condition>
+                    </conditions>
+                    <arguments>
+                        <argument name="namespaces">t:http://www.tei-c.org/ns/1.0 xml:http://www.w3.org/XML/1998/namespace</argument>
+                        <argument name="selection">//t:text/descendant::t:person[@xml:id]</argument>
+                        <argument name="key">@xml:id</argument>
+                        <argument name="label">normalize-space(concat(t:persName, ', *', t:birth))</argument>
+                        <argument name="prefixDef">//t:teiHeader//t:prefixDef[matches(@ident, '(psn|prs|pers)')]</argument>
+                        <argument name="prefixDefRef">tokenize(@replacementPattern, '#')[1]</argument>
+                    </arguments>
+                </configuration>
+				...
+			</configurations>
+		</plugin>
+		...
+</plugins>
+```
+
