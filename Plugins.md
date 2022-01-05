@@ -10,11 +10,11 @@ suggestions for content completion.
 
 ## Existing plugins ##
 
-- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef`**](Plugins/LabelledEntriesFromXMLByPrefixDef.md)::
+- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef`**](Plugins/LabelledEntriesFromXMLByPrefixDef)::
   Used for dealing with sources linked in private URI schemes defined
   in `<prefixDef>`.
 
-- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXML`**](Plugins/LabelledEntriesFromXML.md):
+- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXML`**](Plugins/LabelledEntriesFromXML):
   Used for grabbing suggestions from the contents of the currently
   edited document.
 
@@ -39,6 +39,6 @@ The initialization phase is handled by the plugin
 loader. Configuration arguments are passed to the plugin.
 
 The query phase is handled by the [user
-dialogue](Selection_Dialogs.md). And since user dialogues are
+dialogue](Selection_Dialogs). And since user dialogues are
 configurable for each editing context, more complicated interactions
 between view and plugins can be realized.

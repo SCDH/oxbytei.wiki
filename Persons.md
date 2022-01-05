@@ -83,7 +83,7 @@ The editing context is given in the `conditions` section. See
 [Configuration](https://github.com/SCDH/oxbytei/wiki/Configuration#conditions).
 
 The argument section defines, how the external source is accessed.
-They are explained in the [plugin specification](Plugins/LabelledEntriesFromXMLByPrefixDef.md).
+They are explained in the [plugin specification](Plugins/LabelledEntriesFromXMLByPrefixDef).
 
 
 ## Local norm data ##

@@ -1,12 +1,12 @@
 # Usage and Customization #
 
-- [Selecting language](Language.md)
-- [Linking persons](Persons.md)
-- [Linking places](Places.md)
+- [Selecting language](Language)
+- [Linking persons](Persons)
+- [Linking places](Places)
 
-- [Customzing the configuration file](Configuration.md)
+- [Customzing the configuration file](Configuration)
 
-- [Keeping the header up to date](Update_Header.md)
+- [Keeping the header up to date](Update_Header)
 
 
 ## Example files ##
