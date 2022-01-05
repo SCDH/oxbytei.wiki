@@ -2,7 +2,24 @@
 
 The plugin
 `de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef` is
-used to parse XML sources given in `<prefixDef>`.
+used to parse XML (local) sources given in `<prefixDef>`.
+
+This plugin is not intended for querying GND, Wikidata, or other
+global norm data repositories. These would require their own plugins.
+
+## Development State ##
+
+- works well with local files
+- URL lookup is done with the URI resolver used by oXygen, i.e. it
+  evaluates all currently configured XML catalogs. So redirection is
+  possible.
+- does not yet evaluate `@xml:base` when there's a relative path given
+  in the `<prefixDef>`
+- should evaluate the regular expressions given in the arguments
+  somehow
+- should take arguments for authenticating when accessing remote
+  documents
+
 
 ## Arguments ##
 

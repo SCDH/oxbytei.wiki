@@ -150,29 +150,6 @@ plugin takes some XPath expressions as argument for getting the URL of
 the referenced XML document, and for getting keys and labelled from
 this document.
 
-The `href` argument is an XPath for getting the URL of the referenced
-XML document. This XPath is evaluated on the currently edited
-document. Note, that you can use this plugin not only for getting the
-URL from a `<prefixDef>`, but also from other fragments of the
-currently edited file. You can also provide a constant string, to link
-a document, the URL of which does not appear the the currently edited
-document. E.g. `<argument
-name="href">'https://my.domain.org/normdata.xml'</argument>`.
-
-Same with `prefix` argument: It's evaluated on the currently edited
-document and sets a fixed prefix for the keys provided by the
-plugin. In this case, the prefix is composed of the `@ident` of a
-`<prefixDef>` element and a colon. You can also put a constant XPath
-expression there, e.g. `<argument name="prefix">'#'</argument>`.
-
-The arguments `selection`, `key`, and `label` are XPath that are
-evaluated on the referenced document.
-
-The argument `namespaces` is common to many plugins and binds the
-namespace prefixes in the other argument values to namespace
-names. The form is `prefix:namespace-name[ prefix:namespace-name]*`,
-i.e. space-separated pairs of a colon-separated prefix and namespace
-name.
 
 ### Multiple plugins for the same editing context ###
 

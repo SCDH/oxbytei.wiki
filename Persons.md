@@ -1,10 +1,13 @@
-# Personography #
+# Persons #
 
-If there is a `<prefixDef>` in the header, which defines a URI scheme
-with the prefix (protocol) `psn`, `pers`, `prs`, `prsn` or `person`,
-an author mode action ![icon](frameworks/oxbytei/images/person-24.png)
-for selecting a person from a personography is activated. For example,
-put this in the header:
+## Default setting ##
+
+If there is a `<prefixDef>` in the header, which defines a
+URI scheme with the prefix (protocol) `psn`, `pers`, `prs`, `prsn` or
+`person`, an author mode action
+![icon](frameworks/oxbytei/images/person-24.png) for selecting a
+person from a personography is activated. For example, put this in the
+header:
 
 ```{xml}
 ...
@@ -37,6 +40,50 @@ In oXygen's text mode, suggestions for the value of `@ref` of
 
 
 ## Configuration ##
+
+The source of suggestions and structure of the value of the `@ref` are
+completely configurable. It's not required to use `<prefixDef>` at
+all.
+
+The only thing needed is to configure a plugin to provide a list of
+names and keys for the editing context `persName/@ref`, i.e. the
+value of the `@ref` attribute of an `<persName>` element. Here's the
+default config:
+
+```{xml}
+<plugins>
+        <plugin>
+            <class>de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef</class>
+            <type>de.wwu.scdh.teilsp.services.extensions.ILabelledEntriesProvider</type>
+            <configurations>
+                <configuration>
+                    <conditions>
+                        <condition domain="context">self::*:persName and //*:teiHeader//*:prefixDef[matches(@ident, '^(psn|prs|pers|person)')]</condition>
+                        <condition domain="priority">10</condition>
+                        <condition domain="nodeType">attributeValue</condition>
+                        <condition domain="nodeName">ref</condition>
+                    </conditions>
+                    <arguments>
+                        <argument name="namespaces">t:http://www.tei-c.org/ns/1.0 xml:http://www.w3.org/XML/1998/namespace</argument>
+                        <argument name="selection">//t:text/descendant::t:person[@xml:id]</argument>
+                        <argument name="key">@xml:id</argument>
+                        <argument name="label">normalize-space(concat(t:persName, ', *', t:birth))</argument>
+                        <argument name="prefixDef">//t:teiHeader//t:prefixDef[matches(@ident, '(psn|prs|pers)')]</argument>
+                        <argument name="prefixDefRef">tokenize(@replacementPattern, '#')[1]</argument>
+                    </arguments>
+                </configuration>
+				...
+			</configurations>
+		</plugin>
+		...
+</plugins>
+```
+
+The editing context is given in the `conditions` section. See
+[Configuration](https://github.com/SCDH/oxbytei/wiki/Configuration#conditions).
+
+The argument section defines, how the external source is accessed.
+They are explained in the [plugin specification](Plugins/LabelledEntriesFromXMLByPrefixDef.md).
 
 
 ## Local norm data ##
