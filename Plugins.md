@@ -10,11 +10,11 @@ suggestions for content completion.
 
 ## Existing plugins ##
 
-- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef`**](Plugins/LabelledEntriesFromXMLByPrefixDef)::
+- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef`**](LabelledEntriesFromXMLByPrefixDef)::
   Used for dealing with sources linked in private URI schemes defined
   in `<prefixDef>`.
 
-- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXML`**](Plugins/LabelledEntriesFromXML):
+- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXML`**](LabelledEntriesFromXML):
   Used for grabbing suggestions from the contents of the currently
   edited document.
 
