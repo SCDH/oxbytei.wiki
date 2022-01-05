@@ -18,8 +18,38 @@ information in the TEI header but can put everything into the
 configuration file.**
 
 oXbytei comes with a [configuration file with reasonable
-defaults](../frameworks/oxbytei/config/default.xml). But it can be
+defaults](https://github.com/SCDH/oxbytei/tree/main/frameworks/oxbytei/config/default.xml). But it can be
 replaced by the user.
+
+
+## Custom configuration file ##
+
+The default configuration file is packetized into the framework. You
+can overwrite it using an XML catalog.
+
+Let's assame that you have an XML catalog file in
+`resources/catalog.xml` in your oXygen project and a customized
+configuration file in `resources/oxbytei-config.xml`. Then you should
+put the following lines in the catalog file:
+
+```{xml}
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE catalog PUBLIC "-//OASIS//DTD Entity Resolution XML Catalog V1.1//EN" "http://www.oasis-open.org/committees/entity/release/1.1/catalog.dtd">
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+
+	<!-- redirect to oXbytei config for project -->
+	<uriSuffix uriSuffix="oxbytei/config/default.xml" uri="oxbytei-config.xml"/>
+	<systemSuffix systemIdSuffix="oxbytei/config/default.xml" uri="oxbytei-config.xml"/>
+
+</catalog>
+```
+
+Then, activate the catalog file for your [oXygen
+project](https://www.oxygenxml.com/doc/versions/23.1/ug-editor/topics/preferences-xml-catalog.html#preferences-xml-catalog__xml_catalog_resolve_schema).
+
+Note, that you do *not* have to restart oXygen to get configuration
+changes reflected. 
+
 
 ## Plugins and editing contexts ##
 
@@ -150,8 +180,8 @@ It's possible to define several plugin setups (plugin+arguments) for
 the same editing context. If this is the case, the suggestions of all
 plugins are concatenated.
 
-In future, the `priority` condition may be evaluated for sorting or
-shadowing, but right now it's not evaluated at all.
+In future, the `priority` condition may be evaluated for sorting, but
+right now it's not evaluated at all.
 
 ### Ambiguous plugin configurations ###
 
@@ -172,21 +202,54 @@ suggestions have the same label, it's not guaranteed that the keys are
 correct. But you can help out, by adding the prefix to the label.
 
 
-## Custom configuration file ##
+## Properties of author mode action ##
 
-The default configuration file is packetized into the framework. You
-can overwrite it using an XML catalog.
-
-Let's assame that you have an XML catalog file in
-`resources/catalog.xml` in your oXygen project and a customized
-configuration file in `resources/oxbytei-config.xml`. Then you should
-put the following lines in the catalog file:
+Besides plugins, oXbytei author mode actions can be configured with
+properties. Here is a part of the properties section of the default
+configuration:
 
 ```{xml}
-<!-- redirect to oXbytei config for project -->
-<uriSuffix uriSuffix="oxbytei/config/default.xml" uri="oxbytei-config.xml"/>
-<systemSuffix systemIdSuffix="oxbytei/config/default.xml" uri="oxbytei-config.xml"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<teilspConfiguration xmlns="http://wwu.de/scdh/teilsp/config/">
+
+    <properties>
+
+        <!-- properties for annotation action -->
+        <property name="oxbytei.action.annotate.startAnchor">anchor</property>
+        <property name="oxbytei.action.annotate.startAnchorNamespace">http://www.tei-c.org/ns/1.0</property>
+        <property name="oxbytei.action.annotate.startId">'${id}'</property>
+        <property name="oxbytei.action.annotate.endAnchor">anchor</property>
+        <property name="oxbytei.action.annotate.startAnchorNamespace">http://www.tei-c.org/ns/1.0</property>
+        <property name="oxbytei.action.annotate.endId">'${id}'</property>
+        <property name="oxbytei.action.annotate.sourceLocation">self::*</property>
+        <property name="oxbytei.action.annotate.targetLocation">/TEI/text/back/spanGrp</property>
+        <property name="oxbytei.action.annotate.action">Inside as last child</property>
+        <property name="oxbytei.action.annotate.externalParams"></property>
+
+		...
+
+	</properties>
+
+	...
+
+</teilspConfiguration>
 ```
 
-Note, that you do *not* have to restart oXygen to get configuration
-changes reflected. 
+Every property has a unique name given in the `@name` attribute and a
+value given in the text node. The names are grouped by prefixes. Most
+properties provide a means of setting parameters of oXygens other mode
+opertation. The non-prefix part of the names in the example above are
+in fact names of operation parameters. Take a look at the
+[XSLTOperation](https://www.oxygenxml.com/doc/versions/23.1/ug-editor/topics/dg-default-author-operations.html#dg-default-author-operations__xsltoperation_and_xqueryoperation),
+and you will see what `...sourceLocation`, `...targetLocation`,
+`...action`, or `...externalParams` is used for. (The properties from
+the above example are bound to these operation parameters in
+[/frameworks/oxbytei/externalAuthorActions/markup-apparatus.xml](https://github.com/SCDH/oxbytei/blob/main/frameworks/oxbytei/externalAuthorActions/markup-apparatus.xml).)
+
+Detailed explanation for the properties are given in the appropriate
+sections.
+
+## Editor variables ##
+
+oXygen's editor variables and even `${ask(...)}` are expanded.
+(TODO)
