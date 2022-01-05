@@ -1,16 +1,18 @@
 # Usage and Customization #
 
-- [Selecting language](xmllang.md)
-- [Linking persons](personography.md)
-- [Linking places](geography.md)
+- [Selecting language](Language.md)
+- [Linking persons](Persons.md)
+- [Linking places](Places.md)
 
-- [Customzing the configuration file](config.md)
+- [Customzing the configuration file](Configuration.md)
 
-- [Keeping the header up to date](updateHeader.md)
+- [Keeping the header up to date](Update_Header.md)
 
+
+## Example files ##
 
 Take a look at the folder
-[`../frameworks/oxbytei/samples`](frameworks/oxbytei/samples)
+[`frameworks/oxbytei/samples`](https://github.com/SCDH/oxbytei/tree/main/frameworks/oxbytei/samples)
 for sample resources.
 
 ## Further Notes ##
