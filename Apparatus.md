@@ -13,7 +13,7 @@ To make oXbytei's great apparatus actions work, just put a
 Now, with that in your document, when you select a span of text using
 the mouse or a shift-arrow combination on your keyboard, and then
 press
-[![apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
+![apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)
 then a new apparatus entry will be created. The text of the selection
 will go into `<lem>` and the caret is placed into a `<rdg>` element.
 
@@ -59,8 +59,8 @@ select the text witness of the reading. The suggestions are generated
 from all nodes that match the XPath
 `//teiHeader//sourceDesc/listWit//witness`.
 
-You can adjust the `@wit` attribute later pressing [![select
-witness](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsquestion-24.png)](Apparatus#select_witness).
+You can adjust the `@wit` attribute later pressing ![select
+witness](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsquestion-24.png).
 
 A multiple select dialog for selecting multiple witnesses is on the
 roadmap.

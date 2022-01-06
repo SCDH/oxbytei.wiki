@@ -1,7 +1,7 @@
 # Usage and Customization #
 
 [![apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
-[![select witness](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsquestion-24.png)](Apparatus#select_witness)
+[![select witness](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsquestion-24.png)](Apparatus#select-witness)
 [![annotate](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/annotate-24.png)](Annotations)
 [![language](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/lang-24.png)](Language)
 [![person](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/person-24.png)](Persons)
