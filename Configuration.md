@@ -214,9 +214,9 @@ configuration:
 
 Every property has a unique name given in the `@name` attribute and a
 value given in the text node. The names are grouped by prefixes. Most
-properties provide a means of setting parameters of oXygens other mode
-opertation. The non-prefix part of the names in the example above are
-in fact names of operation parameters. Take a look at the
+properties provide a means of setting parameters of oXygens auther
+mode opertation. The non-prefix part of the names in the example above
+are in fact names of operation parameters. Take a look at the
 [XSLTOperation](https://www.oxygenxml.com/doc/versions/23.1/ug-editor/topics/dg-default-author-operations.html#dg-default-author-operations__xsltoperation_and_xqueryoperation),
 and you will see what `...sourceLocation`, `...targetLocation`,
 `...action`, or `...externalParams` is used for. (The properties from
@@ -224,7 +224,7 @@ the above example are bound to these operation parameters in
 [/frameworks/oxbytei/externalAuthorActions/markup-apparatus.xml](https://github.com/SCDH/oxbytei/blob/main/frameworks/oxbytei/externalAuthorActions/markup-apparatus.xml).)
 
 Detailed explanation for the properties are given in the appropriate
-sections.
+sections and in the specification of the [operation](Operations).
 
 ## Editor variables ##
 

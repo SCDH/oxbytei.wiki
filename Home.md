@@ -38,6 +38,7 @@
 
 - [Customzing the configuration file](Configuration)
 - [Plugins](Plugins)
+- [Operations](Operations)
 
 ## Example files ##
 
