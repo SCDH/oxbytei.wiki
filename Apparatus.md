@@ -62,6 +62,10 @@ from all nodes that match the XPath
 You can adjust the `@wit` attribute later pressing ![select
 witness](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsquestion-24.png).
 
+Please have a look at the [example configuration](LabelledEntriesFromXML#example-configuration) for the
+LabelledEntriesFromXML plugin, if you provide only a minimalized list
+of witnesses in the header.
+
 A multiple select dialog for selecting multiple witnesses is on the
 roadmap.
 

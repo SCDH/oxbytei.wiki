@@ -94,3 +94,30 @@ contents of the witness node.
 </plugins>
 ```
 
+Please note, that you can write arbitrary complex XPath expression in
+there. In case you have a central registry of witnesses, say
+`WitnessCatalogue.xml` in your project's root folder. And only put
+minimal stups with IDs in your document's header, like suggested in
+the
+[guidelines](https://www.tei-c.org/release/doc/tei-p5-doc/de/html/TC.html#TCAPWL):
+
+```{xml}
+<listWit>
+ <witness xml:id="Chi3"/>
+ <witness xml:id="Ha4"/>
+ <witness xml:id="Ju"/>
+ <witness xml:id="K"/>
+ <witness xml:id="Kb"/>
+</listWit>
+```
+
+You can then use the following XPath expression to get rich labels
+from the central registry file:
+
+```{xml}
+<argument name="label">let $ID := @xml:id, $witness := doc('${pdu}/WitnessCatalogue.xml')//*[@xml:id eq $ID] return normalize-space($witness)</argument>
+```
+
+Since this requires oXygen to read the witness catalogue once for
+every witness from the header this may work slowly on a huge set of
+witnesses. In this case, using an XSLT plugin will work faster.
