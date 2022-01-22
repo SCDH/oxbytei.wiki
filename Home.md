@@ -36,6 +36,19 @@
 
 Note: The actions for encoding persons, places and bibliographic entries are programmed by *recursive* author mode actions. When clicking the icon, oXygen seems to stop their recursive evaluation. But clicking a second time, gives you the selection dialogue. This behavior is not observed when using CC. 
 
+## Messages ##
+
+![rolling back message](images/rollback.png)
+
+Most of oXbytei's actions are chains of atomized manipulations of the
+document. When pressing *Cancel* on a user interaction, it is
+desirable to stop this whole chain of actions and to roll back to the
+state before the chain was started. Since oXygen does not have a
+transaction mechanism, there is no other possibility than throwing an
+exception to halt the chain an roll back. This **rolling back**
+message is the error message. It is intended. Just click OK.
+
+
 ## Customization ##
 
 - [Customzing the configuration file](Configuration)
