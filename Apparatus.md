@@ -141,13 +141,51 @@ apparatus there are properties like this:
 
 Just look at the names. All these properties have the common prefix
 `oxbytei.action.app.dep.int.`. That means the oxbytei action for an
-apparatus, the double end-point (dep) method, internal target.
+apparatus, the double end-point (dep) method with internal
+location. `oxbytei.action.app.dep.ext.` would be an the double
+end-point method with an external location.
 
 The rest is the name of a parameter to the author operation
 [`SurroundWithAnchorsXSLTOperation`](SurroundWithAnchorsXSLTOperation).
 
-Things important here: In the properties for the external operation,
-you may want to change the `targetLocation`.
+The property most important here: In the properties for the external
+operation, you may want to change the `targetLocation`.
+
+#### Multiple apparatus ####
+
+If you have multiple locations for different kinds of apparatus
+entries, you can use oXygen's `${ask(...)}` [editor
+variable](https://www.oxygenxml.com/doc/versions/23.1/ug-editor/topics/editor-variables.html#editor-variables)
+to interactively choose the apparatus.
+
+
+```{xml}
+<property name="oxbytei.action.app.dep.ext.targetLocation">//back/listApp[@type eq '${ask('Where is this entry supposed to go to?', combobox, ('a':'to a';'b':'to b';'c';'to c'), 'a')}']</property>
+```
+(untested)
+
+
+You then need this in your back matter:
+
+```{xml}
+<back>
+	<listApp type="a">...</listApp>
+	<listApp type="b">...</listApp>
+	<listApp type="c">...</listApp>
+</back>
+```
+
+You could also write a generic solution, that looks up your documents
+`<listApp>` elements and their `@type` or `@xml:id` attribute and
+makes a label from the contained `<head>` element. You can use the
+`${xpath_eval(...)}` editor variable for this task and let it generate
+the string `'value1':'label1';'value2':'label2'...` used inside the
+`ask` editor variable.
+
+If you want to collect all apparatus entries in a single `<listApp>`
+and just assign a `@type` attribute on each entry, you can use the
+plugin system to get the possible values.
+
 
 ### XSLT ###
 
