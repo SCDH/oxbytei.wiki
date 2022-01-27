@@ -105,10 +105,39 @@ plugin. This is the default [configuration](Configuration):
 </plugins>
 ```
 
+In some projects, information about the witnesses is stored in a
+central document and the header only keeps minimal stups with IDs,
+like suggested in the
+[guidelines](https://www.tei-c.org/release/doc/tei-p5-doc/de/html/TC.html#TCAPWL):
+
+```{xml}
+<listWit>
+ <witness xml:id="Chi3"/>
+ <witness xml:id="Ha4"/>
+ <witness xml:id="Ju"/>
+ <witness xml:id="K"/>
+ <witness xml:id="Kb"/>
+</listWit>
+```
+
+You can then use the following XPath expression to get rich labels
+from the central registry file (where you have to replace
+*Witnesses.xml* with the name of your file):
+
+```{xml}
+<argument name="label">let $ID := @xml:id, $witness := doc('${pdu}/Witnesses.xml')//*[@xml:id eq $ID] return substring(normalize-space($witness), 1, 100)</argument>
+```
+
+Since this requires oXygen to read the witness catalogue once for
+every witness in the header this may work slowly on a huge set of
+witnesses. In this case, using an XSLT plugin generating suggestions
+for `@wit` will work faster.
+
+
 ### Properties of variant encodings ###
 
 For some variant encoding methods, there are configuration
-properties. For the internal or external double end-point attached
+properties. For the internal or internal double end-point attached
 apparatus there are properties like this:
 
 ```{xml}
@@ -148,8 +177,13 @@ end-point method with an external location.
 The rest is the name of a parameter to the author operation
 [`SurroundWithAnchorsXSLTOperation`](SurroundWithAnchorsXSLTOperation).
 
-The property most important here: In the properties for the external
-operation, you may want to change the `targetLocation`.
+The property most important here: `targetLocation`. It defines, where
+the entry occurs. (TODO: make it clearer for internal apparatus)
+
+For an external apparatus you may want to change the `targetLocation`
+to `//front/listApp` or the like. It defaults to
+`following::listApp[1]`, i.e. the first `<listApp>` that follows the
+current editing position.
 
 #### Multiple apparatus ####
 
