@@ -8,7 +8,25 @@ configuration file and loads plugins accordingly.
 There are different plugins in order to deal with different sources of
 suggestions for content completion.
 
-## Existing plugins ##
+## Plugins for labelled entries ##
+
+- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesXQuery`**](LabelledEntriesXQuery)
+  :: Provides labelled entries from an XQuery script.
+
+- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesXSLT`**](LabelledEntriesXQuery)
+  :: Provides labelled entries from an XSLT stylesheet.
+
+- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesXSLTWithContext`**](LabelledEntriesXQuery)
+  :: Provides labelled entries from an XSLT stylesheet which has
+  access to the current document.
+  
+- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesCSV`**](LabelledEntriesXQuery)
+  :: Provides labelled entries from CSV data, including CSV, TDF,
+  Excel, etc.
+
+- [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromConfig`**](LabelledEntriesFromConfig)
+  :: Provides labelled entries directly from the configuration
+  file.
 
 - [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef`**](LabelledEntriesFromXMLByPrefixDef)::
   Used for dealing with sources linked in private URI schemes defined
@@ -17,6 +35,11 @@ suggestions for content completion.
 - [**`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXML`**](LabelledEntriesFromXML):
   Used for grabbing suggestions from the contents of the currently
   edited document.
+
+- [**`de.wwu.scdh.oxbytei.extensions.SchemaAttributeValuesProvider`**](SchemaAttributeValuesProvider)::
+  Provides suggestions from allowed values defined in the XML schema.
+
+## Plugins for selection dialogs ##
 
 
 ## Developing plugins ##
