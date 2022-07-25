@@ -39,7 +39,6 @@
 
 - [Keeping the header up to date](Update_Header)
 
-Note: The actions for encoding persons, places and bibliographic entries are programmed by *recursive* author mode actions. When clicking the icon, oXygen seems to stop their recursive evaluation. But clicking a second time, gives you the selection dialogue. This behavior is not observed when using CC. 
 
 ## Messages ##
 
