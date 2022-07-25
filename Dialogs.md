@@ -1,7 +1,7 @@
-# Selection Dialogues #
+# Dialogues #
 
-User dialogs for selecting content completion suggestions are
-configurable for an editing context. E.g. we can declare in the
+User interface dialogs for selecting content completion suggestions
+are configurable for an editing context. E.g. we can declare in the
 configuration, that we want a dialog for with check boxes for
 selecting multiple witnesses when we are in `rdg/@wit` or
 `lem/@wit`. If a plugins that provides labelled entries is configured
@@ -17,6 +17,18 @@ All dialog plugins may be configurated with the arguments `title` and
 for multiple or single selection also may be configured using the
 argument `multiple` with the value `true` to enable multiple
 selections.
+
+## Where are these configurable dialogs active? ##
+
+- in the [schema attribute editor](Attributes)
+
+- in all author actions based on
+  `de.wwu.scdh.oxbytei.SelectAttributeValueOperation`
+  
+This includes all actions in oXbytei for setting an attribute, except
+[![language](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/lang-24.png)](Language)
+which is rather old.
+
 
 ## Sample configuration ##
 
