@@ -71,7 +71,7 @@ Optioal: The namespace of the template to call.
 
 ```xml
         <plugin>
-            <class>de.wwu.scdh.teilsp.extensions.LabelledEntriesXSLT</class>
+            <class>de.wwu.scdh.teilsp.extensions.LabelledEntriesXSLTWithContext</class>
             <type>de.wwu.scdh.teilsp.services.extensions.ILabelledEntriesProvider</type>
             <configurations>
                 <configuration>
