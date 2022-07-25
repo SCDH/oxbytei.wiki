@@ -7,6 +7,7 @@
 [![person](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/person-24.png)](Persons)
 [![place](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/pin-24.png)](Places)
 [![bibref](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/bibref-24.png)](Bibliography)
+[![attribute](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/attribute-editor-24.png)](Attributes)
 
 <!--
 [![](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/-24.png)]() 
@@ -31,6 +32,10 @@
   
 - [![bibref](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/bibref-24.png)](Bibliography)
   [Bibliographic references](Bibliography)
+
+- [![attribute](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/attribute-editor-24.png)](Attributes)
+  [Attribute Editor](Attributes)
+
 
 - [Keeping the header up to date](Update_Header)
 
