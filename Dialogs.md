@@ -20,7 +20,8 @@ selections.
 
 ## Where are these configurable dialogs active? ##
 
-- in the [schema attribute editor](Attributes)
+- in the [![attribute](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/attribute-editor-24.png)](Attributes)
+  [Schema Attribute Editor](Attributes)
 
 - in all author actions based on
   `de.wwu.scdh.oxbytei.SelectAttributeValueOperation`

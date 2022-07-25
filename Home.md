@@ -34,7 +34,7 @@
   [Bibliographic references](Bibliography)
 
 - [![attribute](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/attribute-editor-24.png)](Attributes)
-  [Attribute Editor](Attributes)
+  [Schema Attribute Editor](Attributes)
 
 
 - [Keeping the header up to date](Update_Header)
