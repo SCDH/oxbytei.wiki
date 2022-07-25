@@ -97,6 +97,11 @@ boxes for multiple selection of witnesses.
 - **`de.wwu.scdh.teilsp.ui.ListSelectDialog`** :: single or multiple
   selections based on a list dialog
 
+- **`de.wwu.scdh.teilsp.ui.FilteringListSelectDialog`** :: single or multiple
+  selections based on a list dialog. This offers filtering of the
+  suggestions through a filter text field. State: Experimental. Does
+  not scroll to the selected item yet.
+
 
 ## Developing plugins ##
 
