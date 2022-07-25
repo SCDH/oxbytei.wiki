@@ -22,6 +22,6 @@ phase, the editing context is passed into the plugin.
 In the query phase, a String provided by the user may be used to build
 a query, with runtime parameters. This enables plugins that are
 clients of RESTful APIs. The query phase is handled by the [user
-dialogue](Selection_Dialogs). And since user dialogues are
-configurable for each editing context, more complicated interactions
-between view and plugins can be realized.
+dialogue](Dialogs). And since user dialogues are configurable for each
+editing context, more complicated interactions between view and
+plugins can be realized.
