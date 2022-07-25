@@ -12,6 +12,12 @@ Technically, such configurable dialogues are plugins. See
 [plugins](Plugins#plugins-for-selection-dialogs) for a list of
 dialog plugins.
 
+All dialog plugins may be configurated with the arguments `title` and
+`icon` as shown in the example below. Such dialogs, that can be used
+for multiple or single selection also may be configured using the
+argument `multiple` with the value `true` to enable multiple
+selections.
+
 ## Sample configuration ##
 
 This declares, that we want a check box select dialog for editing `rdg/@wit`.
@@ -31,7 +37,6 @@ This declares, that we want a check box select dialog for editing `rdg/@wit`.
                     <arguments>
                         <argument name="title">Select witnesses</argument>
                         <argument name="icon">${framework(oXbytei)}/images/sheetsquestion-24.png</argument>
-                        <argument name="multiple">true</argument>
                     </arguments>
                 </configuration>
             </configurations>
