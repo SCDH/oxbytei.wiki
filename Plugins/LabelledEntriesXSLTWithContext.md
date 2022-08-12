@@ -3,7 +3,9 @@
 The plugin
 `de.wwu.scdh.teilsp.extensions.LabelledEntriesXSLTWithContext` is
 used to generate completion suggestions via XSLT. The currently edited
-document and the editing context are also passed to the XSLT script.
+document and the editing context are also passed to the XSLT
+script. This makes the plugin useful for generating suggestions based
+on the the `<prefixDef>`s in the TEI header, see [below]().
 
 ## Arguments ##
 
@@ -88,4 +90,66 @@ Optioal: The namespace of the template to call.
                 </configuration>
             </configurations>
         </plugin>
+```
+
+## Generating suggestions from `<prefixDef>`
+
+Since the currently edited document is passed into the plugin's XSLT
+script, this plugin can be used to evaluate `<prefixDef>`s in the TEI
+header and generate suggestions (labelled entries) based on the
+information in there. Using this plugin is currently more powerful
+than using
+[`de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef`](LabelledEntriesFromXMLByPrefixDef),
+which lacks proper handling of the XML base property.
+
+There is an XSLT script with generic parts of such a transformation in
+[`entries-prefixDef.xsl`](https://github.com/SCDH/oxbytei/blob/main/frameworks/oxbytei/xsl/entries-prefixDef.xsl). Based
+on this script, e.g. a script for generating labelled entries from a
+personography might look like this:
+
+```{xml}
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:obt="http://scdh.wwu.de/oxbytei"
+    xmlns:map="http://www.w3.org/2005/xpath-functions/map" exclude-result-prefixes="xs map obt"
+    xpath-default-namespace="http://www.tei-c.org/ns/1.0" version="3.0">
+
+    <xsl:import href="entries-prefixDef.xsl"/>
+
+    <xsl:template mode="generate-entries" match="person[@xml:id]" as="map(xs:string, xs:string)">
+        <xsl:variable name="key" select="@xml:id" as="xs:string"/>
+        <xsl:variable name="label">
+            <xsl:apply-templates mode="label"/>
+        </xsl:variable>
+        <xsl:sequence select="
+                map {
+                    'key': concat($prefix, ':', $key),
+                    'label': $label => string-join('') => normalize-space() => substring(1, 100)
+                }"/>
+    </xsl:template>
+
+</xsl:stylesheet>
+```
+
+A configuration might look like follows:
+
+```{xml}
+<plugin>
+   <class>de.wwu.scdh.teilsp.extensions.LabelledEntriesXSLTWithContext</class>
+   <type>de.wwu.scdh.teilsp.services.extensions.ILabelledEntriesProvider</type>
+   <configurations>
+      <configuration>
+         <conditions>
+            <condition domain="context">self::*:persName and //*:teiHeader//*:prefixDef[@ident eq 'psn')]</condition>
+            <condition domain="priority">10</condition>
+            <condition domain="nodeType">attributeValue</condition>
+            <condition domain="nodeName">ref</condition>
+         </conditions>
+         <arguments>
+            <argument name="script">${pdu}/resources/xsl/entries-persons.xsl</argument>
+            <argument name="parameters">prefix=psn</argument>
+         </arguments>
+      </configuration>
+   </configurations>
+</plugin>
 ```
