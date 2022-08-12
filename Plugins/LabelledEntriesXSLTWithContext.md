@@ -5,7 +5,7 @@ The plugin
 used to generate completion suggestions via XSLT. The currently edited
 document and the editing context are also passed to the XSLT
 script. This makes the plugin useful for generating suggestions based
-on the the `<prefixDef>`s in the TEI header, see [below]().
+on the the `<prefixDef>`s in the TEI header, see [below](#generating-suggestions-from-prefixdef).
 
 ## Arguments ##
 

@@ -4,6 +4,11 @@ The plugin
 `de.wwu.scdh.teilsp.extensions.LabelledEntriesFromXMLByPrefixDef` is
 used to parse XML (local) sources given in `<prefixDef>`.
 
+*Note: Have a look
+[`de.wwu.scdh.teilsp.extensions.LabelledEntriesXSLTWithContext`](LabelledEntriesXSLTWithContext#generating-suggestions-from-prefixdef),
+which provides a more powerful implementation that evaluates the XML
+base property.*
+
 This plugin is not intended for querying GND, Wikidata, or other
 global norm data repositories. These would require their own plugins.
 
