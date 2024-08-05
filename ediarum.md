@@ -30,7 +30,7 @@ This entails freedom of choice in the to domains not covered.
 You might think: "Lack of support is the real name of what you want to
 sell as freedom of choice!" True. However, this leads straight to the
 core of the design principle: *Do one thing and do it well!* aka the
-[Unix philosophy](https://en.wikipedia.org/wiki/Unix_philosophy).
+[UNIX philosophy](https://en.wikipedia.org/wiki/Unix_philosophy).
 This means: *Further requirements are to be covered by other
 solutions.*  And: We can't know all your requirements in advance and
 thus do not have a valid concept of a full-fledged working
@@ -40,10 +40,11 @@ So in the end, taking the oXbytei path, will lead you to an excellent
 collection of tools, each of them chosen to fit your requirements. You
 can focus on the tool that is required in the current phase of your
 project, and you gain momentum.  Taking the ediarum path, means that
-you have to setup a so-called full-fledged working environment and adapt
-it a in many aspects in order to cover your needs, namely before you
-get your hands on your first TEI document. A flotilla of specialized
-agile boats, oXbytei amongst them, vs. the huge ediarum tanker.
+you have to setup a so-called full-fledged working environment and
+adapt it in many aspects in order to cover your needs, and all this
+before you get your hands on your first TEI document. A flotilla of
+specialized agile boats, oXbytei amongst them, vs. the huge ediarum
+tanker.
 
 ### Freedom of choice
 
@@ -54,9 +55,8 @@ stored, unlike ediarum, which forces you to have an eXist
 database. So, with oXbytei you have the freedom to choose the local
 file system, a webdav server, an eXist database, a shared web folder,
 or a version control system like git.  &lt;oXygen/> gives you
-excellent and very user-friendly options to connect to all these
-storing and collaboration solutions and oXbytei does not constrain the
-options.
+excellent options to connect to all these storing and collaboration
+solutions and oXbytei does not constrain the options.
 
 Here at [SCDH](https://www.uni-muenster.de/DH/scdh/), we advice
 digital edition projects to put TEI documents under version control
@@ -71,7 +71,7 @@ path: Are you sure that you can lift the weights of operating a
 server, of regularly updating the eXist-db instance and sometimes
 adjusting your special solutions to the requirements of the updates
 for the next 10 years or so?  Looking for a solution that is
-operationally leaner a thus more sustainable in the long run?
+operationally leaner a thus more sustainable on the long run?
 
 #### Print, Indices, etc.
 
