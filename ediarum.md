@@ -156,7 +156,7 @@ etc.) have to go into other frameworks on top. The philosophy is to
 provide generic bricks, that can be stacked and finally topped with a
 thin layer of project specific needs.
 
-![framework stack](images/framework-stack.svg)
+![framework stack](images/framework-stack.jpg)
 
 
 ### Configuration inside or outside the framework!
