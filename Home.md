@@ -1,44 +1,44 @@
-## Usage and Customization #
-
-[![apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
-[![select witness](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsquestion-24.png)](Apparatus#select-witness)
-[![annotate](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/annotate-24.png)](Annotations)
-[![language](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/lang-24.png)](Language)
-[![person](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/person-24.png)](Persons)
-[![place](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/pin-24.png)](Places)
-[![bibref](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/bibref-24.png)](Bibliography)
-[![attribute](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/attribute-editor-24.png)](Attributes)
-
-<!--
-[![](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/-24.png)]() 
--->
-
 ## Philosophy
 
 You can read about the principles and concepts driving the development
 of oXbytei in the comparison with [ediarum](ediarum).
 
+## Usage and Customization #
+
+[![apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
+[![select witness](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/sheetsquestion-24.png)](Apparatus#select-witness)
+[![annotate](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/annotate-24.png)](Annotations)
+[![language](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/lang-24.png)](Language)
+[![person](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/person-24.png)](Persons)
+[![place](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/pin-24.png)](Places)
+[![bibref](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/bibref-24.png)](Bibliography)
+[![attribute](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/attribute-editor-24.png)](Attributes)
+
+<!--
+[![](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/-24.png)]() 
+-->
+
 ## Usage ##
 
-- [![Apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
+- [![Apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
   [Critical apparatus](Apparatus)
 
-- [![annotate](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/annotate-24.png)](Annotations)
+- [![annotate](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/annotate-24.png)](Annotations)
   [Interpretative annotations](Annotations)
 
-- [![language](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/lang-24.png)](Language)
+- [![language](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/lang-24.png)](Language)
   [Selecting language](Language)
 
-- [![person](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/person-24.png)](Persons)
+- [![person](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/person-24.png)](Persons)
   [Linking persons](Persons)
 
-- [![place](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/pin-24.png)](Places)
+- [![place](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/pin-24.png)](Places)
   [Linking places](Places)
   
-- [![bibref](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/bibref-24.png)](Bibliography)
+- [![bibref](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/bibref-24.png)](Bibliography)
   [Bibliographic references](Bibliography)
 
-- [![attribute](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/attribute-editor-24.png)](Attributes)
+- [![attribute](https://raw.githubusercontent.com/SCDH/oxbytei/main/framework/frameworks/oxbytei/images/attribute-editor-24.png)](Attributes)
   [Schema Attribute Editor](Attributes)
 
 
@@ -67,6 +67,6 @@ message is the error message. It is intended. Just click OK.
 ## Example files ##
 
 Take a look at the folder
-[`frameworks/oxbytei/samples`](https://github.com/SCDH/oxbytei/tree/main/frameworks/oxbytei/samples)
+[`frameworks/oxbytei/samples`](https://github.com/SCDH/oxbytei/tree/main/framework/frameworks/oxbytei/samples)
 for sample resources. Download them and play on fatherandson.xml.
 
