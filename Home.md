@@ -1,4 +1,4 @@
-# Usage and Customization #
+## Usage and Customization #
 
 [![apparatus](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsscript-24.png)](Apparatus)
 [![select witness](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/sheetsquestion-24.png)](Apparatus#select-witness)
@@ -12,6 +12,11 @@
 <!--
 [![](https://raw.githubusercontent.com/SCDH/oxbytei/main/frameworks/oxbytei/images/-24.png)]() 
 -->
+
+## Philosophy
+
+You can read about the principles and concepts driving the development
+of oXbytei in the comparison with [ediarum](ediarum).
 
 ## Usage ##
 
