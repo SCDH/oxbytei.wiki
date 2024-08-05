@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.2.1 (9c6d41e, 2022-07-14)"
+   sodipodi:docname="framework-stack.svg"
+   inkscape:export-filename="framework-stack.pdf"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="1.1751601"
+     inkscape:cx="438.23818"
+     inkscape:cy="687.99139"
+     inkscape:window-width="1278"
+     inkscape:window-height="1022"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:none;stroke-width:0.264583"
+       id="rect305"
+       width="76.837227"
+       height="23.561371"
+       x="92.319138"
+       y="176.6351" />
+    <rect
+       style="fill:#ffd42a;stroke:#2b2200;stroke-width:0.277047"
+       id="rect1022"
+       width="50.434738"
+       height="23.548906"
+       x="92.325371"
+       y="176.64133" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.175px;fill:#abc837;stroke:#2b2200;stroke-width:0.264583"
+       x="110.23156"
+       y="183.46518"
+       id="text1078"><tspan
+         sodipodi:role="line"
+         id="tspan1076"
+         style="fill:#abc837;stroke-width:0.264583"
+         x="110.23156"
+         y="183.46518">TEI P5</tspan><tspan
+         sodipodi:role="line"
+         style="fill:#abc837;stroke-width:0.264583"
+         x="110.23156"
+         y="187.43393"
+         id="tspan1080">- Schema</tspan><tspan
+         sodipodi:role="line"
+         style="fill:#abc837;stroke-width:0.264583"
+         x="110.23156"
+         y="191.40268"
+         id="tspan1082">- Actions</tspan><tspan
+         sodipodi:role="line"
+         style="fill:#abc837;stroke-width:0.264583"
+         x="110.23156"
+         y="195.37143"
+         id="tspan1084">- CSS</tspan></text>
+    <rect
+       style="fill:#abc837;stroke:#2b2200;stroke-width:0.284012"
+       id="rect1188"
+       width="76.397743"
+       height="22.474218"
+       x="79.343864"
+       y="153.88658" />
+    <rect
+       style="fill:#80b3ff;stroke:#2b2200;stroke-width:0.267978"
+       id="rect1294"
+       width="79.975769"
+       height="19.396116"
+       x="77.554848"
+       y="134.34676" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.175px;white-space:pre;inline-size:51.1554;display:inline;fill:#80b3ff;stroke:#2b2200;stroke-width:0.264583"
+       x="97.708595"
+       y="134.47736"
+       id="text1350"
+       transform="translate(-4.5787155,4.7979803)"><tspan
+         x="97.708595"
+         y="134.47736"
+         id="tspan2604">oXbytao
+</tspan><tspan
+         x="97.708595"
+         y="138.44611"
+         id="tspan2606">- CSS styles and customization
+</tspan><tspan
+         x="97.708595"
+         y="142.41486"
+         id="tspan2608">- template directory
+</tspan><tspan
+         x="97.708595"
+         y="146.38361"
+         id="tspan2610">- more actions</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:3.175px;fill:#80b3ff;stroke:#2b2200;stroke-width:0.264583"
+       x="80.87986"
+       y="160.11263"
+       id="text1464"><tspan
+         sodipodi:role="line"
+         id="tspan1462"
+         style="stroke-width:0.264583"
+         x="80.87986"
+         y="160.11263">oXbytei</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.264583"
+         x="80.87986"
+         y="164.08138"
+         id="tspan1466">- overloaded actions configurred by teiHeader</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.264583"
+         x="80.87986"
+         y="168.05013"
+         id="tspan1468">- plugin system for content completion</tspan><tspan
+         sodipodi:role="line"
+         style="stroke-width:0.264583"
+         x="80.87986"
+         y="172.01888"
+         id="tspan1470">- plugin system for user dialogues</tspan></text>
+    <rect
+       style="fill:#6f8a91;stroke:#2b2200;stroke-width:0.277007"
+       id="rect1524"
+       width="50.43478"
+       height="15.244959"
+       x="92.325348"
+       y="200.20268" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.175px;fill:#6f8a91;stroke:#2b2200;stroke-width:0.264583"
+       x="108.3588"
+       y="208.65224"
+       id="text1580"><tspan
+         sodipodi:role="line"
+         id="tspan1578"
+         style="stroke-width:0.264583"
+         x="108.3588"
+         y="208.65224">&lt;oXygen/&gt;</tspan></text>
+    <rect
+       style="fill:#ffccaa;stroke:#2b2200;stroke-width:0.264583"
+       id="rect1684"
+       width="87.22036"
+       height="7.853828"
+       x="73.932556"
+       y="126.35893" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.175px;fill:#ffccaa;stroke:#2b2200;stroke-width:0.264583"
+       x="105.39542"
+       y="131.16176"
+       id="text1749"><tspan
+         sodipodi:role="line"
+         id="tspan1747"
+         style="stroke-width:0.264583"
+         x="105.39542"
+         y="131.16176">project specifig</tspan></text>
+    <rect
+       style="fill:#00ff00;stroke:#2b2200;stroke-width:0.319463"
+       id="rect1974"
+       width="2.0915082"
+       height="8.0635309"
+       x="167.29643"
+       y="126.25408" />
+    <rect
+       style="fill:#ff0000;stroke:#2b2200;stroke-width:0.264583"
+       id="rect2031"
+       width="2.3737273"
+       height="50.276169"
+       x="165.0238"
+       y="126.22076" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.175px;fill:#ff0000;stroke:#d40000;stroke-width:0.264583"
+       x="143.08379"
+       y="-169.72491"
+       id="text2087"
+       transform="rotate(90)"><tspan
+         sodipodi:role="line"
+         id="tspan2085"
+         style="fill:#ff0000;stroke:#d40000;stroke-width:0.264583"
+         x="143.08379"
+         y="-169.72491">*.framework</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:3.175px;fill:#ff0000;stroke:#44aa00;stroke-width:0.264583"
+       x="126.46282"
+       y="-171.31337"
+       id="text2347"
+       transform="rotate(90)"><tspan
+         sodipodi:role="line"
+         id="tspan2345"
+         style="stroke-width:0.264583;stroke:#44aa00"
+         x="126.46282"
+         y="-171.31337">*.exf</tspan></text>
+  </g>
+</svg>
