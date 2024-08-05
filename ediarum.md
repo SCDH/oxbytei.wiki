@@ -129,12 +129,13 @@ done through a configuration file, which can be edited in normal
 operation just along with your TEI documents without the need to
 restart the editor. Further requirements can be covered by defining a
 framework based on oXbytei inheriting all its functions. oXbytei even
-uses the TEI framework by TEI-C as a base framework, so the awesome
-facsimile editor is present, too! SCDH provides the community with
-other frameworks, build on top of oXbytei, e.g.,
-[oXbytao](https://github.com/SCDH/oxbytao) with generic support for
-your templates and some common CSS styles on top of TEI-C's CSS; or
-[ALEA NG](https://github.com/SCDH/alea) for editing arabic literature.
+uses the [TEI P5 framework](https://github.com/TEIC/oxygen-tei) by
+TEI-C as a base framework, so the awesome facsimile editor is present,
+too! SCDH provides the community with other frameworks, build on top
+of oXbytei, e.g., [oXbytao](https://github.com/SCDH/oxbytao) with
+generic support for your templates and some common CSS styles on top
+of TEI-C's CSS; or [ALEA NG](https://github.com/SCDH/alea) for editing
+arabic literature.
 
 In contrast, ediarum.BASE.edit sticks to the pre-version 23
 `framework`-files. Because architecture is constraint to 2 bricks (and
