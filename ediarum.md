@@ -564,9 +564,9 @@ reference](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.canonica
   
 This means: Using `@key` always requires some configuration and there
 is no means to express in TEI, how the values of the attribute are to
-be evaluated. So, `@key` always requires a project-specific
-convention, that has to be configured for the editor and for all
-subsequent tools that process the TEI documents.
+be evaluated. So, `@key` is based on convention, that has to be
+configured for the editor and for all subsequent tools that process
+the TEI documents.
 
 In contrast, the values of `@ref` are simply pointers, i.e., URIs, and
 URIs are to be processed in a well-defined way. Moreover, TEI provides
