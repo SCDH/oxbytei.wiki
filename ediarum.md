@@ -587,12 +587,12 @@ from. With the prefix definition in place, the psn custom URI
 `psn:Gundulf` expands to the relative URI `person.xml#Gundulf`, i.e.,
 the fragment with the ID `Gundulf` in the file `person.xml`.
 
-`@ref` and `prefixDef` together provide a suitable configuration
+`@ref` and `<prefixDef>` together provide a suitable configuration
 source, that can be evaluated by a framework to provide entity
 lists. The XML file, which serves as the personography is mentioned in
 the header and the framework can evaluate it. So the choice was clear:
 If there's a way to get things working out of the box, that's the way
-to go. And even leads to an elegant encoding style!
+to go. And it even leads to an elegant encoding style!
 
 Nice side effect: Since this uses URIs, all subsequent components that
 have to evaluate entity linking (XSLT for generating HTML, etc.) can use
