@@ -518,3 +518,89 @@ Yes, at SCDH Münster we also provide XSLT for handling all these
 encoding methods of the critical apparatus. But that's not part of the
 framework. oXbytei is for editing TEI. We have other software
 components, that also *Do one thing and do it well*!
+
+
+### `@ref` vs. `@key`
+
+Ediarum favours using the
+[`@key`](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.canonical.html)
+attribute when linking named entities to the registers of your
+edition. E.g.:
+
+```
+... <persName key="pGundulf">Gundulf</persName>, the architect of the <placeName key="lRochester">Rochester</placeName> cathedral ...
+```
+
+As we've seen above, we can change the attribute to `ref`, if we need
+to.
+
+By default, oXbytei uses the
+[`ref`](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.canonical.html)
+attribute. Markup will look like this:
+
+```
+... <persName ref="psn:Gundulf">Gundulf</persName>, the architect of the <placeName ref="plc:Rochester">Rochester</placeName> cathedral ...
+```
+
+
+It can be re-configured for using the `key`, but `ref` is
+default. Why?
+
+The reason are the datatypes of the `key` and the `ref`
+attributes. Let's look them up in the [TEI
+reference](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.canonical.html):
+
+- `key`: "teidata.text", and "The value may be a unique identifier from
+  a database, or any other externally-defined string identifying the
+  referent. No particular syntax is proposed for the values of the
+  `@key` attribute, since its form will depend entirely on practice
+  within a given project."
+
+- `ref`: "1–∞ occurrences of teidata.pointer separated by whitespace"
+  and "The value must point directly to one or more XML elements or
+  other resources by means of one or more URIs, separated by
+  whitespace. If more than one is supplied the implication is that the
+  name identifies several distinct entities."
+  
+This means: Using `@key` always requires some configuration and there
+is no means to express in TEI, how the values of the attribute are to
+be evaluated. So, `@key` always requires a project-specific
+convention, that has to be configured for the editor and for all
+subsequent tools that process the TEI documents.
+
+In contrast, the values of `@ref` are simply pointers, i.e., URIs, and
+URIs are to be processed in a well-defined way. Moreover, TEI provides
+a very elegant way for shortening URIs by
+[`<prefixDef>`](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-prefixDef.html)
+in the document header:
+
+```xml
+<listPrefixDef>
+  <prefixDef matchPattern="(.+)" replacementPattern="persons.xml#$1" ident="psn"/>
+  <prefixDef matchPattern="(.+)" replacementPattern="places.xml#$1" ident="plc"/>
+  <!-- ... -->
+</listPrefixDef>
+```
+
+This is where the `psn:` and `plc:` prefixes in the example above come
+from. With the prefix definition in place, the psn custom URI
+`psn:Gundulf` expands to the relative URI `person.xml#Gundulf`, i.e.,
+the fragment with the ID `Gundulf` in the file `person.xml`.
+
+`@ref` and `prefixDef` together provide a suitable configuration
+source, that can be evaluated by a framework to provide entity
+lists. The XML file, which serves as the personography is mentioned in
+the header and the framework can evaluate it. So the choice was clear:
+If there's a way to get things working out of the box, that's the way
+to go. And even leads to an elegant encoding style!
+
+Nice side effect: Since this uses URIs, all subsequent components that
+have to evaluate entity linking (XSLT for generating HTML, etc.) can use
+generic algorithms, since URIs must be evaluated as URIs.
+
+There have been some discussions on the TEI mailing list on the `ref`
+vs. `key` issue. Whatever you decide to use: oXbytei can easily be
+configured to use `key`, and ediarum.BASE.edit can also be adapted to
+use `ref`.
+
+
