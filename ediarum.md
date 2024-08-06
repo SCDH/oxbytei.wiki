@@ -144,12 +144,13 @@ In contrast, ediarum.BASE.edit sticks to the pre-version 23
 `framework`-files. Because architecture is constraint to 2 bricks (and
 other reasons discussed below), nothing can be installed with a click,
 but you have to go through a [complicated
-setup](https://www.ediarum.org/docs/set-up/DE/topics/setup/oxygen_frameworks-einrichten.html)
-and a long development process to get the framework that fits your
-needs. Adaptation to project needs often involves editing author
-action files and the changes are only evaluated after restarting the
-editor. Ediarum also does not build on top of the TEI framework of
-TEI-C, obviously due to the height 2 constraint.
+setup](https://www.ediarum.org/docs/set-up/DE/topics/setup/oxygen_frameworks-einrichten.html). If
+the defaults do not exactly fit your requirements, you will find
+yourself in a longer development process. Adaptation to project needs
+often involves editing author action files and the changes are only
+evaluated after restarting the editor. Ediarum also does not build on
+top of the TEI P5 framework by TEI-C, obviously due to the height 2
+constraint.
 
 Yes, ediarum.BASE.edit obviously offers more actions in its tool bar
 than oXbytei does. The smaller extend of actions is well
