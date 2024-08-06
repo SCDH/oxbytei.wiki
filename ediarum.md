@@ -439,12 +439,13 @@ have to rewrite a bunch of actions in tiny framework widgets. No fun!
 
 With oXbytei, you have support for parallel segmentation, internal and
 external double end-point, and internal location referenced encodings
-out of the box. The actions simply evaluate, what you declared in your
-TEI header. E.g., with `<variantEncoding method="double-end-point"
-location="internal"/>`, oXbytei's actions will generate the correct
-markup. (Wondering about an external location referenced apparatus? We
-think, that it might be encoded in such a great variety of ways, that
-we did not want to erect a norm by an implementation.)
+out of the box. (Wondering about an external location referenced
+apparatus? We think, that it might be encoded in such a great variety
+of ways, that we did not want to erect a norm by an implementation.)
+The actions simply evaluate, what you declared in your TEI
+header. E.g., with `<variantEncoding method="double-end-point"
+location="internal"/>`, oXbytei's actions will generate correct markup
+for an internal double end-point apparatus.
 
 Here's an example of an overloaded editing atom, responsible for
 adding the [markup of an
@@ -500,7 +501,7 @@ by the XPath in `<a:xpathCondition>`, which evaluates the
 </a:authorAction>
 ```
 
-That is an example of the idea, that let to oXbytei's name: Use the
+This is an example of the idea, that led to oXbytei's name: Use the
 TEI document as a configuration source for the framework, at least as
 much as possible. Overloaded actions are a key for making this happen.
 
@@ -512,5 +513,5 @@ specified in the TEI reference.
 
 Yes, at SCDH Münster we also provide XSLT for handling all these
 encoding methods of the critical apparatus. But that's not part of the
-framework. The oXbytei is for editing TEI. We have other software
+framework. oXbytei is for editing TEI. We have other software
 components, that also *Do one thing and do it well*!
