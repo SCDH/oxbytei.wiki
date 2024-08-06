@@ -101,11 +101,12 @@ which is the &lt;oXygen/> part of ediarum on the one hand and oXbytei
 on the other. Both are &lt;oXygen/> frameworks, i.e., extensions for
 the awesome [author
 mode](https://www.oxygenxml.com/doc/versions/26.1/ug-editor/topics/editing-xml-documents-author.html)
-XML Editor, which gives you a MSWord-like editing feeling, where you
-can work on your text without the triangle brackets in the way. Both
-are designed for editing TEI files. Both support editing register
-files like a personography or a register geographic places, and both
-support linking named entities to these register files.
+of the XML Editor, which gives you a MSWord-like editing feeling,
+where you can work on your text without the triangle brackets in the
+way. Both are designed for editing TEI files. Both support editing
+register files like a personography or a register of geographic
+places, and both support linking named entities to these register
+files.
 
 It's possible, to get the same editing support out of oXbytei and
 ediarum.BASE.edit. As you will see from the following, oXbytei is much
