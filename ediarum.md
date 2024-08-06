@@ -520,11 +520,11 @@ framework. oXbytei is for editing TEI. We have other software
 components, that also *Do one thing and do it well*!
 
 
-### `@ref` vs. `@key`
+### Entity linking: `@ref` vs. `@key`
 
 Ediarum favours using the
 [`@key`](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.canonical.html)
-attribute when linking named entities to the registers of your
+attribute for linking named entities to the registers of your
 edition. E.g.:
 
 ```
