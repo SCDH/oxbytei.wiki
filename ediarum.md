@@ -411,3 +411,106 @@ at [SCDH](https://www.uni-muenster.de/DH/scdh/). Thus, developing an
 abstraction layer that first introduces a configuration file to
 &lt;oXygen/> frameworks is a central feature, that makes oXbytei a
 next generation speedboat.
+
+
+### Overloaded actions
+
+The critical apparatus is a domain, where oXbytei shines with its
+overloaded actions, which are unknown in other frameworks.
+
+TEI knows [three methods of variant
+encoding](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-variantEncoding.html)
+in the critical apparatus:
+
+1. parallel segmentation
+1. double end-point attached
+1. location referenced
+
+While parallel segmentation can only be internal, both other methods
+can either be internally or externally realized. An external apparatus
+is kept outside of the main text and references it by some pointing
+mechanism.
+
+Ediarum has actions for encoding the critical apparatus, but
+[only](https://github.com/ediarum/ediarum.BASE.edit/blob/master/ediarum.BASE.framework#L13804)
+following the parallel segmentation method. If you want to follow the
+double end-point method, which comes with great benefits, you will
+have to rewrite a bunch of actions in tiny framework widgets. No fun!
+
+With oXbytei, you have support for parallel segmentation, internal and
+external double end-point, and internal location referenced encodings
+out of the box. The actions simply evaluate, what you declared in your
+TEI header. E.g., with `<variantEncoding method="double-end-point"
+location="internal"/>`, oXbytei's actions will generate the correct
+markup. (Wondering about an external location referenced apparatus? We
+think, that it might be encoded in such a great variety of ways, that
+we did not want to erect a norm by an implementation.)
+
+Here's an example of an overloaded editing atom, responsible for
+adding the [markup of an
+apparatus](https://github.com/SCDH/oxbytei/blob/main/framework/frameworks/oxbytei/oxbytei_externalAuthorActions/markup-apparatus.xml)
+entry. It defines several actions, and only the right one is activated
+by the XPath in `<a:xpathCondition>`, which evaluates the
+`<variantEncoding>` given in the header.
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- editing atom -->
+<a:authorAction xmlns:a="http://www.oxygenxml.com/ns/author/external-action"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.oxygenxml.com/ns/author/external-action http://www.oxygenxml.com/ns/author/external-action/authorAction.xsd"
+  id="markup.apparatus">
+  <a:name>Markup apparatus</a:name>
+  <a:description>Make an apparatus entry on the current user selection.</a:description>
+  <a:operations>
+    <a:operation id="SurroundWithFragmentOperation">
+      <a:xpathCondition>//teiHeader/encodingDesc/variantEncoding[@method eq 'parallel-segmentation' and @location eq 'internal']</a:xpathCondition>
+      <a:arguments>
+        <a:argument name="fragment"><![CDATA[<app xmlns="http://www.tei-c.org/ns/1.0"><lem/><rdg>${caret}</rdg></app>]]></a:argument>
+      </a:arguments>
+    </a:operation>
+    <a:operation id="de.wwu.scdh.oxbytei.ExpandingXSLTOperation">
+      <a:xpathCondition>//teiHeader/encodingDesc/variantEncoding[@method eq 'double-end-point' and @location eq 'internal']</a:xpathCondition>
+      <a:arguments>
+        <a:argument name="script">${framework(oXbytei)}/xsl/app-dep-int.xsl</a:argument>
+        <a:argument name="sourceLocation">${teilspProp(oxbytei.action.app.dep.int.sourceLocation)}</a:argument>
+        <a:argument name="targetLocation">${teilspProp(oxbytei.action.app.dep.int.targetLocation)}</a:argument>
+        <a:argument name="action">${teilspProp(oxbytei.action.app.dep.int.action)}</a:argument>
+        <a:argument name="externalParams">container=${anchorsContainer},startId=${startAnchorId},endId=${endAnchorId},${teilspProp(oxbytei.action.app.dep.int.externalParams)}</a:argument>
+      </a:arguments>
+    </a:operation>
+    <a:operation id="de.wwu.scdh.oxbytei.ExpandingXSLTOperation">
+      <a:xpathCondition>//teiHeader/encodingDesc/variantEncoding[@method eq 'double-end-point' and @location eq 'external']</a:xpathCondition>
+      <a:arguments>
+        <a:argument name="script">${framework(oXbytei)}/xsl/app-dep-ext.xsl</a:argument>
+        <a:argument name="sourceLocation">${teilspProp(oxbytei.action.app.dep.ext.sourceLocation)}</a:argument>
+        <a:argument name="targetLocation">${teilspProp(oxbytei.action.app.dep.ext.targetLocation)}</a:argument>
+        <a:argument name="action">${teilspProp(oxbytei.action.app.dep.ext.action)}</a:argument>
+        <a:argument name="externalParams">container=${anchorsContainer},startId=${startAnchorId},endId=${endAnchorId},${teilspProp(oxbytei.action.app.dep.ext.externalParams)}</a:argument>
+      </a:arguments>
+    </a:operation>
+    <a:operation id="InsertFragmentOperation">
+      <a:xpathCondition>//teiHeader/encodingDesc/variantEncoding[@method eq 'location-referenced' and @location eq 'internal']</a:xpathCondition>
+      <a:arguments>
+        <a:argument name="fragment"><![CDATA[<app xmlns="http://www.tei-c.org/ns/1.0"><lem>${selection}</lem><rdg>${caret}</rdg></app>]]></a:argument>
+      </a:arguments>
+    </a:operation>
+  </a:operations>
+  <a:accessKey/>
+</a:authorAction>
+```
+
+That is an example of the idea, that let to oXbytei's name: Use the
+TEI document as a configuration source for the framework, at least as
+much as possible. Overloaded actions are a key for making this happen.
+
+In this vein, a framework becomes generic, since it provides not only
+functions for the one encoding technique, that some software
+developers are in favour of, but the encoding technique*s* that are
+specified in the TEI reference.
+
+
+Yes, at SCDH Münster we also provide XSLT for handling all these
+encoding methods of the critical apparatus. But that's not part of the
+framework. The oXbytei is for editing TEI. We have other software
+components, that also *Do one thing and do it well*!
